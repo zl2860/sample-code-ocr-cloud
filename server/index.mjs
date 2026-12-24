@@ -20,6 +20,7 @@ const HASH = /^[a-f0-9]{64}$/
 const ID = /^[A-Za-z0-9_-]{1,100}$/
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+const codeKey = (value) => String(value ?? '').normalize('NFKC').trim().toLocaleUpperCase('en-US')
 const digest = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const now = () => new Date().toISOString()
 const fail = (message, status = 400) => Object.assign(new Error(message), { status })
@@ -167,7 +168,7 @@ function duplicateCode(snapshot, sampleId, code) {
   for (const sample of snapshot.snapshot.state.samples) {
     if (sample.id === sampleId) continue
     const current = effective(snapshot, sample)
-    if (current.code && current.code.toUpperCase() === code.toUpperCase()) return sample.id
+    if (current.code && codeKey(current.code) === codeKey(code)) return sample.id
   }
   return null
 }

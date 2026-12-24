@@ -2,6 +2,7 @@ import { prepareImageVariants } from '../lib/images.mjs'
 import { normalizeHandwriting, HANDWRITING_THRESHOLD } from '../lib/handwriting.mjs'
 
 const MAX_CANDIDATES = 2
+const codeKey = (value) => String(value ?? '').normalize('NFKC').trim().toLocaleUpperCase('en-US')
 const MODEL_TIMEOUT_MS = 120_000
 
 function extractJson(text) {
@@ -154,7 +155,7 @@ export async function recognizeImage({ config, bytes, filename = 'label.jpg', kn
   } catch {
     normalized = normalizeHandwriting({ candidates: [] })
   }
-  const duplicate = normalized.candidates[0] && knownCodes.some(code => String(code).trim().toUpperCase() === normalized.candidates[0].text)
+  const duplicate = normalized.candidates[0] && knownCodes.some(code => codeKey(code) === codeKey(normalized.candidates[0].text))
   if (duplicate) {
     normalized.status = 'review'
     normalized.issue = '候选编号已存在，请人工核对'
