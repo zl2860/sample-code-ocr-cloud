@@ -87,7 +87,7 @@ APP 开发 agent 要补的部分：
 - 保留已有的 `recognition` 结构，别用本机空值覆盖云端已经确认的结果
 - 在 APP 里把 `code`、`recognition.status = confirmed` 和 `reviewedAt` 显示出来
 
-接口和字段见 [APP 接入说明](docs/APP-INTEGRATION.md)。
+接口和字段见 [APP 接入说明](docs/APP-INTEGRATION.md)。代码级改造清单和验收步骤见 [APP 直传 COS 和识别结果回读交接](docs/APP-DIRECT-COS-HANDOFF.md)。
 
 ## 视觉识别
 
