@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import jpeg from '../lib/vendor/jpeg-js/index.js'
 import { normalizeHandwriting } from '../lib/handwriting.mjs'
+import { createStorage } from '../server/storage.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 
@@ -54,6 +55,23 @@ test('APP recognition schema keeps two candidates and threshold status', () => {
   assert.equal(recognition.candidates.length, 2)
   const review = normalizeHandwriting({ candidates: [{ text: 'LQ123456', confidence: 0.6 }, { text: 'LQ123458', confidence: 0.3 }] })
   assert.equal(review.status, 'review')
+})
+
+test('COS presigned upload URL is signed for PUT and contains no secret key', async () => {
+  const storage = createStorage({
+    cosReady: true,
+    dataDir: '/tmp/unused',
+    publicOrigin: '',
+    host: '127.0.0.1',
+    port: 8790,
+    cos: { secretId: 'test-secret-id', secretKey: 'test-secret-key', bucket: 'test-bucket-123', region: 'ap-guangzhou', prefix: 'images/', recordPrefix: 'records/' },
+  })
+  const signed = await storage.presignPut('a'.repeat(64), 'jpg', 'image/jpeg')
+  assert.equal(signed.provider, 'cos')
+  assert.equal(signed.method, 'PUT')
+  assert.match(signed.url, /test-bucket-123/)
+  assert.match(signed.url, /q-signature=/)
+  assert.equal(signed.url.includes('test-secret-key'), false)
 })
 
 test('cloud service stores a snapshot, recognizes a label, writes recognition back, reviews, and exports', async () => {
