@@ -19,13 +19,14 @@
 - 识别结果和图片导出 CSV
 - 手机 APP 直传 COS 的预签名接口
 - APP 字段、识别状态、图片结构都按 APP 源码对齐
+- APP 端已经接入 COS 直传和识别结果回读
+- 真实腾讯 COS 和 DeepSeek 视觉模型已经联调
 - 用 APP 自己的 `uploadPersonalSnapshot` 实测过上传，照片和快照都能被网页读到
 
 还没有完成的：
 
 - 网页账号登录。现在只有邀请码
-- APP 端的 COS 直传代码和识别结果拉取代码。这部分由 APP 开发 agent 接
-- 真实腾讯 COS 和真实视觉模型的联调。代码已实现，测试使用本地存储和模拟模型
+- 真实手机端到端验收
 
 ## 运行
 
@@ -80,7 +81,7 @@ npm run check:storage
 
 APP 现有的 `npm run personal-cloud-server` 启动方式和数据设置先保留。手机上原来的记录和照片不会重建。
 
-APP 开发 agent 要补的部分：
+APP 端已经按这份接完，应用内界面没有改动。下面保留接口约定供后续维护：
 
 - 把照片上传切成 `POST /api/app/photos/presign` 后直传 COS
 - 从 `GET /api/app/state` 或 `GET /api/app/recognitions` 拉识别结果，合并进本机样本
