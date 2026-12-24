@@ -59,11 +59,35 @@ export function createStorage(config) {
         })
         return { provider: 'cos', url, method: 'PUT', headers: { 'Content-Type': mime }, expiresAt: new Date(Date.now() + expires * 1000).toISOString() }
       },
+      async putJson(name, value) {
+        await call('putObject', {
+          Bucket: config.cos.bucket,
+          Region: config.cos.region,
+          Key: `${config.cos.recordPrefix}${String(name).replace(/^\/+/, '')}`,
+          Body: JSON.stringify(value, null, 2),
+          ContentType: 'application/json; charset=utf-8',
+        })
+      },
+      async getJson(name) {
+        const data = await call('getObject', {
+          Bucket: config.cos.bucket,
+          Region: config.cos.region,
+          Key: `${config.cos.recordPrefix}${String(name).replace(/^\/+/, '')}`,
+        })
+        return JSON.parse(Buffer.from(data.Body).toString('utf8'))
+      },
     }
   }
 
   const root = path.join(config.dataDir, 'images')
+  const records = path.join(config.dataDir, 'records')
   const fileOf = (hash, ext) => path.join(root, `${hash}.${String(ext).toLowerCase()}`)
+  const recordPath = (name) => {
+    const safe = String(name).split('/').filter((part) => part && part !== '.' && part !== '..').join('/')
+    const file = path.join(records, safe)
+    if (!file.startsWith(records + path.sep)) throw new Error('记录路径无效')
+    return file
+  }
   return {
     kind: 'local',
     keyOf: (hash, ext) => `${hash}.${String(ext).toLowerCase()}`,
@@ -94,6 +118,14 @@ export function createStorage(config) {
         headers: { 'Content-Type': mime },
         expiresAt: new Date(Date.now() + expires * 1000).toISOString(),
       }
+    },
+    async putJson(name, value) {
+      const file = recordPath(name)
+      await fs.mkdir(path.dirname(file), { recursive: true })
+      await fs.writeFile(file, JSON.stringify(value, null, 2))
+    },
+    async getJson(name) {
+      return JSON.parse(await fs.readFile(recordPath(name), 'utf8'))
     },
   }
 }

@@ -18,7 +18,7 @@
 - Bucket
 - Region
 
-建议给存储桶单独建一个子账号，只给这个存储桶的读写权限。图片目录由 `COS_PREFIX` 控制，默认 `images/`。
+建议给存储桶单独建一个子账号，只给这个存储桶的读写权限。图片目录由 `COS_PREFIX` 控制，默认 `images/`。设备快照和复核记录会镜像到 `COS_RECORD_PREFIX`，默认 `records/`。
 
 不要在手机 APP 里放 SecretId 和 SecretKey。手机APP直传时，服务端用预签名地址发临时上传资格。
 

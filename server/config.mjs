@@ -14,6 +14,7 @@ export function loadConfig(env = process.env) {
     bucket: env.COS_BUCKET || '',
     region: env.COS_REGION || 'ap-guangzhou',
     prefix: env.COS_PREFIX || 'images/',
+    recordPrefix: env.COS_RECORD_PREFIX || 'records/',
   }
   const cosReady = Boolean(cos.secretId && cos.secretKey && cos.bucket && cos.region)
   const vision = {

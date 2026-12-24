@@ -348,6 +348,7 @@ function startOcrJob(deviceId, boxId, reviewer) {
     }
     try {
       await Promise.all(Array.from({ length: Math.min(2, pending.length) }, worker))
+      await mirrorRecognitions(deviceId)
       job.status = 'done'
     } catch (error) {
       job.status = 'failed'
@@ -411,6 +412,22 @@ function exportCsv(deviceId) {
     ]
   })
   return makeCsv(rows, headers)
+}
+
+async function mirrorSnapshot(deviceId, snapshot) {
+  try {
+    await storage.putJson(`snapshots/${deviceId}.json`, { deviceId, updatedAt: now(), snapshot })
+  } catch (error) {
+    console.error(`record mirror failed for snapshot ${deviceId}: ${error.message}`)
+  }
+}
+
+async function mirrorRecognitions(deviceId) {
+  try {
+    await storage.putJson(`recognitions/${deviceId}.json`, { deviceId, updatedAt: now(), recognitions: appRecognitionRows(deviceId) })
+  } catch (error) {
+    console.error(`record mirror failed for recognitions ${deviceId}: ${error.message}`)
+  }
 }
 
 function appRecognitionRows(deviceId) {
@@ -531,6 +548,8 @@ const server = http.createServer(async (req, res) => {
             VALUES (?, ?, ?, ?, ?)
             ON CONFLICT(device_id) DO UPDATE SET name = excluded.name, snapshot_json = excluded.snapshot_json, digest = excluded.digest, updated_at = excluded.updated_at
           `).run(deviceId, snapshot.name, JSON.stringify(snapshot), nextDigest, now())
+          await mirrorSnapshot(deviceId, snapshot)
+          await mirrorRecognitions(deviceId)
           return { ok: true, digest: nextDigest }
         })
         return sendJson(res, 200, result)
@@ -563,7 +582,9 @@ const server = http.createServer(async (req, res) => {
       if (!reviewer) return
       const body = await readJson(req, 10_000)
       if (!body.deviceId || !body.sampleId) return sendJson(res, 400, { error: '缺少记录' })
-      return sendJson(res, 200, { ok: true, ...reviewSample(String(body.deviceId), String(body.sampleId), body.code, reviewer) })
+      const reviewed = reviewSample(String(body.deviceId), String(body.sampleId), body.code, reviewer)
+      await mirrorRecognitions(String(body.deviceId))
+      return sendJson(res, 200, { ok: true, ...reviewed })
     }
     if (pathname === '/api/web/export' && method === 'GET') {
       if (!requireWeb(req, res, db)) return

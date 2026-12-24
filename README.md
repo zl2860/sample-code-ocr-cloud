@@ -11,7 +11,8 @@
 已经完成的：
 
 - 手机 APP 现有的个人云协议：`/api/photos/:sha256`、`/api/devices/:id/snapshot`、`/api/library`
-- 腾讯 COS 存储，带本地磁盘兜底
+- 腾讯 COS 存储照片，带本地磁盘兜底
+- 设备快照和复核记录镜像到 COS 的 `records/` 目录，SQLite 负责查询
 - 邀请码进入网页，网页里按盒子、按样本复核
 - 独立后端调用视觉模型，产出 APP 的 `recognition` 结构
 - 网页复核结果写回云端，APP 可以通过 API 读取
@@ -50,6 +51,7 @@ npm start
 | `INVITE_CODES` | 网页邀请码，多个码用逗号分开 |
 | `COS_SECRET_ID`、`COS_SECRET_KEY` | 腾讯云密钥，只在服务器上使用，不放进 APP |
 | `COS_BUCKET`、`COS_REGION`、`COS_PREFIX` | COS 存储桶、地域和图片目录 |
+| `COS_RECORD_PREFIX` | COS 里存放设备快照和复核记录的目录，默认 `records/` |
 | `VISION_API_BASE` | 兼容 OpenAI 的接口地址 |
 | `VISION_API_KEY`、`VISION_MODEL` | 视觉模型密钥和模型名 |
 | `PUBLIC_ORIGIN` | 线上 HTTPS 地址，用于预签名上传地址和 Cookie |
@@ -145,7 +147,7 @@ ocr.example.com {
 npm test
 ```
 
-测试覆盖邀请码、APP 快照上传、照片存取、网页登录、识别任务、识别结果回写、人工复核、APP 拉取结果和 CSV 导出。视觉模型使用本地模拟服务，不发出外部请求。另外用 APP 仓库里未经修改的 `shared/personal-sync.mjs` 跑过一次真实上传，快照和照片都成功写进云服务。
+测试覆盖邀请码、APP 快照上传、照片存取、网页登录、识别任务、识别结果回写、人工复核、APP 拉取结果、COS 记录镜像和 CSV 导出。视觉模型使用本地模拟服务，不发出外部请求。另外用 APP 仓库里未经修改的 `shared/personal-sync.mjs` 跑过一次真实上传，快照和照片都成功写进云服务。
 
 ## 还没做的账号登录
 

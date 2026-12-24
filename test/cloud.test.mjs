@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import http from 'node:http'
 import net from 'node:net'
 import { spawn } from 'node:child_process'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
@@ -113,6 +113,9 @@ test('cloud service stores a snapshot, recognizes a label, writes recognition ba
     const put = await fetch(`${base}/api/devices/device-1/snapshot`, { method: 'PUT', headers: appHeaders, body: JSON.stringify({ snapshot, expectedDigest: null }) })
     assert.equal(put.status, 200)
     const digest = (await put.json()).digest
+    const snapshotMirror = JSON.parse(await readFile(path.join(dir, 'records', 'snapshots', 'device-1.json'), 'utf8'))
+    assert.equal(snapshotMirror.snapshot.name, 'Test Phone')
+    assert.equal(snapshotMirror.snapshot.state.samples[0].id, 'sample-1')
 
     const invalidInvite = await fetch(`${base}/api/auth/invite`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: 'wrong', name: 'Reviewer' }) })
     assert.equal(invalidInvite.status, 401)
@@ -148,6 +151,8 @@ test('cloud service stores a snapshot, recognizes a label, writes recognition ba
     const reviewed = await (await fetch(`${base}/api/app/recognitions?device=device-1`, { headers: appHeaders })).json()
     assert.equal(reviewed.recognitions[0].code, 'LQ999999')
     assert.equal(reviewed.recognitions[0].recognition.status, 'confirmed')
+    const recognitionMirror = JSON.parse(await readFile(path.join(dir, 'records', 'recognitions', 'device-1.json'), 'utf8'))
+    assert.equal(recognitionMirror.recognitions[0].code, 'LQ999999')
 
     const exported = await fetch(`${base}/api/web/export?device=device-1`, { headers: { Cookie: cookie } })
     const csv = await exported.text()
