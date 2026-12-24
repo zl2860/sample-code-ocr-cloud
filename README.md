@@ -43,6 +43,14 @@ npm start
 
 开发时用本地文件保存照片，不填 COS 配置即可。`.data/` 不会提交到 Git。
 
+检查当前存储能不能读写：
+
+```bash
+npm run check:storage
+```
+
+它会往 `records/checks/` 写一个很小的探针再读回。本地模式写 `.data/records/checks/`，配置 COS 后写 COS。
+
 ## 环境变量
 
 | 变量 | 用途 |

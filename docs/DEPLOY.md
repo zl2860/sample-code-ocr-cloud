@@ -93,6 +93,12 @@ https://你的域名/api/health
 }
 ```
 
+先检查存储读写：
+
+```bash
+npm run check:storage
+```
+
 然后打开网页，用邀请码进入，确认盒子和样本能显示。
 
 APP 的 `PERSONAL_CLOUD_CONFIG` 指向同一个域名和 `APP_TOKEN`，先在测试设备上传一条记录，确认网页能看到图片和样本。
