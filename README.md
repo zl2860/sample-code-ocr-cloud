@@ -65,7 +65,7 @@ npm run check:storage
 | `PUBLIC_ORIGIN` | 线上 HTTPS 地址，用于预签名上传地址和 Cookie |
 | `DATA_DIR` | 数据库和本地照片目录 |
 
-`VISION_API_BASE` 填到 `/v1` 这一层，服务会请求它下面的 `/chat/completions`。DeepSeek、阿里云百炼的兼容模式都可以用。
+`VISION_API_BASE` 是服务请求 `/chat/completions` 前面那一段。DeepSeek 填 `https://api.deepseek.com`，模型用 `deepseek-flash`。阿里云百炼填 `https://dashscope.aliyuncs.com/compatible-mode/v1`，模型可以用 `qwen3.8-flash`。服务会在这段地址后面拼 `/chat/completions`。
 
 ## 手机 APP 怎么接
 
