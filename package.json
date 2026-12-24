@@ -1,0 +1,20 @@
+{
+  "name": "sample-code-ocr-cloud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tencent COS backed sample intake and review web app, compatible with the CryoKeep mobile state schema.",
+  "exports": { ".": "./server/index.mjs" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "dev": "node --env-file-if-exists=.env --watch server/index.mjs",
+    "test": "node --test",
+    "invite": "node --env-file-if-exists=.env scripts/create-invite.mjs"
+  },
+  "dependencies": {
+    "cos-nodejs-sdk-v5": "^2.15.4"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

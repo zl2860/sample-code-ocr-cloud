@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-label="手机录入、腾讯 COS 和复核网页的结构">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#16304f" flood-opacity="0.10"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#8FA6BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="1200" height="540" rx="20" fill="#F6F9FC"/>
+  <rect x="24" y="24" width="1152" height="492" rx="18" fill="#FFFFFF" stroke="#DFE8F1"/>
+  <text x="52" y="70" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="21" font-weight="700" fill="#1C2D40">手机录入、腾讯 COS 和人工复核</text>
+  <text x="52" y="96" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#61758A">APP 负责录入，云服务负责状态和识别，网页负责人工核验。</text>
+
+  <g filter="url(#shadow)"><rect x="44" y="126" width="238" height="172" rx="14" fill="#FFFFFF" stroke="#DCE7F1"/></g>
+  <rect x="64" y="146" width="38" height="58" rx="8" fill="#EEF4FA" stroke="#A9BDD2"/>
+  <rect x="72" y="156" width="22" height="36" rx="4" fill="#FFFFFF" stroke="#A9BDD2"/>
+  <text x="116" y="158" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="16" font-weight="700" fill="#1C2D40">手机 APP</text>
+  <text x="64" y="228" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">录入项目、盒子、格位和编号</text>
+  <text x="64" y="248" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">拍照后保存标签照片</text>
+  <text x="64" y="274" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11" fill="#2F5E9E">当前走个人云协议上传，下一阶段直传 COS</text>
+
+  <g filter="url(#shadow)"><rect x="356" y="126" width="330" height="172" rx="14" fill="#FFFFFF" stroke="#DCE7F1"/></g>
+  <text x="380" y="158" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="16" font-weight="700" fill="#1C2D40">云服务</text>
+  <text x="380" y="190" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">邀请码和复核网页</text>
+  <text x="380" y="214" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">APP 上传协议和识别结果层</text>
+  <text x="380" y="238" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">识别任务、SQLite 和图片地址</text>
+  <rect x="380" y="258" width="282" height="24" rx="7" fill="#EFF6FD"/>
+  <text x="521" y="275" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11" fill="#2F5E9E">识别结果写回 APP recognition</text>
+
+  <g filter="url(#shadow)"><rect x="760" y="94" width="374" height="106" rx="14" fill="#FFFFFF" stroke="#DCE7F1"/></g>
+  <text x="784" y="128" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#1C2D40">腾讯 COS</text>
+  <text x="784" y="152" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">照片按 SHA-256 保存</text>
+  <text x="784" y="174" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11" fill="#8396AA">手机可直传，网页和识别后端读取</text>
+
+  <g filter="url(#shadow)"><rect x="760" y="226" width="374" height="106" rx="14" fill="#FFFFFF" stroke="#DCE7F1"/></g>
+  <text x="784" y="260" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#1C2D40">视觉模型</text>
+  <text x="784" y="284" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">DSH 标签裁切、四方向旋转和两遍读取</text>
+  <text x="784" y="306" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11" fill="#8396AA">输出 APP 的两个候选值和识别状态</text>
+
+  <g filter="url(#shadow)"><rect x="44" y="336" width="642" height="144" rx="14" fill="#FFFFFF" stroke="#DCE7F1"/></g>
+  <text x="68" y="370" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="16" font-weight="700" fill="#1C2D40">复核网页</text>
+  <text x="68" y="400" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">邀请码进入，按设备、盒子和样本查看</text>
+  <text x="68" y="424" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">候选值、原图和编号输入，确认后写回</text>
+  <text x="68" y="448" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#53687E">按盒识别，导出 CSV</text>
+
+  <path d="M282 212 H340" stroke="#8FA6BD" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M686 190 H744" stroke="#8FA6BD" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M686 240 H744" stroke="#8FA6BD" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M521 336 V304" fill="none" stroke="#8FA6BD" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>样本编码识别</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="login" class="login hidden">
+      <form id="loginForm" class="login-card">
+        <h1>样本编码识别</h1>
+        <p>输入邀请码进入复核工作台。</p>
+        <label>邀请码<input id="inviteCode" name="code" autocomplete="off" required /></label>
+        <label>你的称呼<input id="reviewerName" name="name" autocomplete="name" required /></label>
+        <button type="submit">进入</button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+    </main>
+
+    <section id="app" class="app hidden">
+      <header class="topbar">
+        <div>
+          <h1>样本编码识别</h1>
+          <p id="workspaceHint" class="hint"></p>
+        </div>
+        <div class="topActions">
+          <span id="reviewer"></span>
+          <button id="refresh" class="ghost" type="button">刷新</button>
+          <button id="logout" class="ghost" type="button">退出</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="panel boxes">
+          <div class="panelHead">
+            <h2>盒子</h2>
+            <select id="device" aria-label="设备"></select>
+          </div>
+          <div id="boxList" class="boxList"></div>
+        </aside>
+
+        <section class="panel samples">
+          <div class="panelHead">
+            <div>
+              <h2 id="boxTitle">选择盒子</h2>
+              <p id="boxMeta" class="hint"></p>
+            </div>
+            <div class="headActions">
+              <button id="recognize" type="button">识别本盒</button>
+              <a id="export" class="button" href="#">导出 CSV</a>
+            </div>
+          </div>
+          <p id="jobStatus" class="job hidden" role="status"></p>
+          <div id="sampleList" class="sampleList"></div>
+        </section>
+
+        <section class="panel detail">
+          <div id="emptyDetail" class="empty">选择一条记录开始复核</div>
+          <div id="detailBody" class="hidden">
+            <div class="detailHead">
+              <div>
+                <h2 id="sampleTitle"></h2>
+                <p id="sampleMeta" class="hint"></p>
+              </div>
+              <span id="statusBadge" class="badge"></span>
+            </div>
+            <div class="imageWrap">
+              <img id="sampleImage" alt="样本标签照片" />
+              <div id="noImage" class="empty hidden">这一条没有图片</div>
+            </div>
+            <div id="candidateArea" class="candidates"></div>
+            <label class="codeLabel">识别编号
+              <input id="codeInput" autocomplete="off" placeholder="填写或选择候选后确认" />
+            </label>
+            <p id="detailHint" class="hint"></p>
+            <div class="detailActions">
+              <button id="confirm" type="button">确认并保存</button>
+              <button id="clear" class="ghost" type="button">清空编号</button>
+            </div>
+            <p id="reviewError" class="error" role="alert"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
